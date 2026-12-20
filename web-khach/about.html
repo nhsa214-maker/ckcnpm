@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giới thiệu — Flora Hair</title>
+  <meta name="description" content="Flora là salon tóc và gội đầu dưỡng sinh tại Thủ Đức, TP. Hồ Chí Minh, mang đến không gian thư giãn, dịch vụ cá nhân hóa và sản phẩm thảo mộc lành tính cho mái tóc của bạn.">
+  <meta name="theme-color" content="#faf6f2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flora Hair">
+  <meta property="og:title" content="Giới thiệu — Flora Hair">
+  <meta property="og:description" content="Flora là salon tóc và gội đầu dưỡng sinh tại Thủ Đức, TP. Hồ Chí Minh, mang đến không gian thư giãn, dịch vụ cá nhân hóa và sản phẩm thảo mộc lành tính cho mái tóc của bạn.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23eceee3'/%3E%3Cg transform='translate(16 16) scale(0.88) translate(-16 -16)'%3E%3Cellipse cx='16' cy='8.6' rx='4.6' ry='7.2' fill='%23445c3f' transform='rotate(0 16 16)' opacity='0.55'/%3E%3Cellipse cx='16' cy='8.6' rx='4.6' ry='7.2' fill='%23445c3f' transform='rotate(72 16 16)' opacity='0.64'/%3E%3Cellipse cx='16' cy='8.6' rx='4.6' ry='7.2' fill='%23445c3f' transform='rotate(144 16 16)' opacity='0.73'/%3E%3Cellipse cx='16' cy='8.6' rx='4.6' ry='7.2' fill='%23445c3f' transform='rotate(216 16 16)' opacity='0.82'/%3E%3Cellipse cx='16' cy='8.6' rx='4.6' ry='7.2' fill='%23445c3f' transform='rotate(288 16 16)' opacity='0.91'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23eceee3'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;display=swap">
+  <link rel="stylesheet" href="khach-style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="about" class="flex min-h-screen flex-col">
+  <a href="#main" class="sr-only z-[60] rounded-full bg-ink px-5 py-3 text-sm text-shell focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Đi tới nội dung chính</a>
+  <header id="site-header" class="site-header">
+    <div class="container-x flex h-18 items-center justify-between gap-6">
+      <a href="index.html" class="flex items-center gap-2.5" aria-label="Trang chủ Flora">
+        <svg viewBox="0 0 32 32" class="h-9 w-9 text-plum" aria-hidden="true"><ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(0 16 16)" opacity="0.55"/><ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(72 16 16)" opacity="0.64"/><ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(144 16 16)" opacity="0.73"/><ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(216 16 16)" opacity="0.82"/><ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(288 16 16)" opacity="0.91"/><circle cx="16" cy="16" r="3.4" fill="#faf6f2"/></svg>
+        <span class="font-display text-2xl tracking-tight">Flora</span>
+      </a>
+      <nav aria-label="Điều hướng chính" class="hidden lg:block">
+        <ul class="flex items-center gap-8">
+          <li><a href="services.html" class="nav-link">Dịch vụ</a></li>
+          <li><a href="team.html" class="nav-link">Đội ngũ</a></li>
+          <li><a href="gallery.html" class="nav-link">Thư viện</a></li>
+          <li><a href="about.html" class="nav-link" aria-current="page">Giới thiệu</a></li>
+          <li><a href="contact.html" class="nav-link">Liên hệ</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="book.html" class="btn-primary hidden sm:inline-flex">Đặt lịch ngay</a>
+        <button id="menu-toggle" type="button" class="menu-toggle lg:hidden" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="sr-only">Menu</span>
+          <svg data-icon-open viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          <svg data-icon-close viewBox="0 0 24 24" class="hidden h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" hidden class="mobile-menu lg:hidden">
+      <nav aria-label="Điều hướng di động" class="container-x pb-8 pt-2">
+        <ul>
+          <li><a href="services.html" class="mobile-link">Dịch vụ</a></li>
+          <li><a href="team.html" class="mobile-link">Đội ngũ</a></li>
+          <li><a href="gallery.html" class="mobile-link">Thư viện</a></li>
+          <li><a href="about.html" class="mobile-link" aria-current="page">Giới thiệu</a></li>
+          <li><a href="contact.html" class="mobile-link">Liên hệ</a></li>
+        </ul>
+        <a href="book.html" class="btn-primary mt-8 w-full">Đặt lịch hẹn</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="flex-1">
+    <section class="page-hero">
+      <div class="container-x reveal max-w-3xl text-center">
+        <p class="eyebrow">Giới thiệu về Flora</p>
+        <h1 class="mt-4 font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.05] tracking-tight">Chậm lại một nhịp, trọn vẹn thư thái</h1>
+        <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-mute">Flora mang đến không gian làm tóc và gội đầu thư giãn, tách biệt khỏi sự ồn ào phố xá. Với quy mô vừa vặn, tiệm luôn dành trọn thời gian để lắng nghe và chăm chút chỉn chu cho từng vị khách.</p>
+      </div>
+    </section>
+
+    <section class="container-x grid items-center gap-12 pb-20 lg:grid-cols-2">
+      <div class="reveal overflow-hidden rounded-[2rem] bg-blush"><img src="assets/img/salon.png" alt="Không gian salon Flora yên tĩnh và thư thái" width="640" height="480" class="w-full" loading="lazy"></div>
+      <div class="reveal">
+        <h2 class="section-title">Không gian dành trọn cho bạn</h2>
+        <p class="mt-5 leading-relaxed text-mute">Tại Flora, mỗi buổi hẹn không đơn thuần là cắt hay nhuộm tóc, mà là khoảng thời gian để bạn thật sự nghỉ ngơi và chăm sóc bản thân. Chúng tôi luôn bắt đầu bằng việc lắng nghe thói quen sinh hoạt, chất tóc tự nhiên và mong muốn riêng của bạn trước khi gợi ý kiểu tóc hay màu nhuộm phù hợp nhất.</p>
+        <p class="mt-4 leading-relaxed text-mute">Từ ánh sáng dịu nhẹ, mùi hương thảo mộc thư giãn đến nhịp phục vụ không vội vã, mọi chi tiết tại salon đều được chăm chút để bạn cảm thấy thoải mái, được tôn trọng và tự tin với diện mạo tự nhiên nhất của mình mỗi khi bước ra cửa.</p>
+      </div>
+    </section>
+
+    <section class="bg-cream py-20" aria-labelledby="values-title">
+      <div class="container-x">
+        <h2 id="values-title" class="section-title reveal text-center">Giá trị chúng tôi theo đuổi</h2>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <div class="card reveal p-8"><h3 class="font-display text-2xl">Thời gian</h3><p class="mt-3 text-sm leading-relaxed text-mute">Mỗi buổi hẹn đều bao gồm bước tư vấn và khoảng đệm hợp lý, để bạn luôn được phục vụ trọn vẹn mà không cảm thấy vội vã.</p></div>
+          <div class="card reveal p-8"><h3 class="font-display text-2xl">Sản phẩm lành tính</h3><p class="mt-3 text-sm leading-relaxed text-mute">Ưu tiên màu nhuộm ít amoniac và dòng dưỡng tóc phục hồi chiết xuất thực vật, dịu nhẹ và an toàn cho mái tóc lẫn da đầu của bạn.</p></div>
+          <div class="card reveal p-8"><h3 class="font-display text-2xl">Tư vấn minh bạch</h3><p class="mt-3 text-sm leading-relaxed text-mute">Luôn trao đổi rõ ràng về tình trạng tóc, liệu trình phù hợp và chi phí trước khi thực hiện, tuyệt đối không chèo kéo thêm dịch vụ.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24">
+      <div class="container-x reveal rounded-[2rem] bg-blush/70 p-10 text-center sm:p-14">
+        <p class="font-display text-[clamp(1.6rem,3vw,2.25rem)] leading-snug">&ldquo;Kiểu tóc đẹp nhất tôi từng cắt, trong một không gian salon yên bình nhất tôi từng ngồi.&rdquo;</p>
+        <p class="mt-4 text-sm text-mute">Tạp chí Sắc Đẹp Việt, Salon tóc được yêu thích 2025</p>
+        <a href="book.html" class="btn-primary mt-8">Đặt lịch ghé thăm</a>
+      </div>
+    </section>
+  </main>
+  <footer class="mt-auto bg-ink text-shell">
+    <div class="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr]">
+      <div>
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Trang chủ Flora Hair">
+          <svg viewBox="0 0 32 32" class="h-9 w-9 text-blush" aria-hidden="true"><ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(0 16 16)" opacity="0.55"/><ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(72 16 16)" opacity="0.64"/><ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(144 16 16)" opacity="0.73"/><ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(216 16 16)" opacity="0.82"/><ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(288 16 16)" opacity="0.91"/><circle cx="16" cy="16" r="3.4" fill="#2a2127"/></svg>
+          <span class="font-display text-2xl">Flora</span>
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-shell/75">Salon tạo mẫu tóc và gội đầu thảo dược tại Thủ Đức, TP. Hồ Chí Minh — nơi gác lại sự vội vàng.</p>
+        <p class="mt-5 text-sm"><span class="open-badge" data-open-now><span class="open-dot" aria-hidden="true"></span><span data-open-text>Thứ Ba–Chủ Nhật · xem giờ mở cửa</span></span></p>
+      </div>
+      <nav aria-label="Điều hướng chân trang">
+        <h2 class="footer-heading">Khám phá</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="services.html" class="footer-link">Dịch vụ &amp; bảng giá</a></li>
+          <li><a href="team.html" class="footer-link">Đội ngũ của chúng tôi</a></li>
+          <li><a href="gallery.html" class="footer-link">Thư viện</a></li>
+          <li><a href="about.html" class="footer-link">Về Flora</a></li>
+          <li><a href="book.html" class="footer-link">Đặt lịch trực tuyến</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-heading">Địa chỉ</h2>
+        <address class="mt-4 space-y-2.5 text-sm not-italic text-shell/80">
+          <p>123 Võ Văn Ngân, TP. Thủ Đức<br>TP. Hồ Chí Minh</p>
+          <p><a href="tel:+84909123456" class="footer-link">0909 123 456</a></p>
+          <p><a href="mailto:hello@florahair.example" class="footer-link">hello@florahair.example</a></p>
+          <p><a href="contact.html" class="footer-link">Giờ mở cửa &amp; chỉ đường</a></p>
+        </address>
+      </div>
+      <div>
+        <h2 class="footer-heading">Bản tin từ salon</h2>
+        <p class="mt-4 text-sm text-shell/75">Ưu đãi theo mùa và xu hướng màu tóc mới, khoảng mỗi tháng một lần. Không spam.</p>
+        <form class="mt-5" data-newsletter novalidate>
+          <label for="n-email" class="sr-only">Địa chỉ email</label>
+          <div class="flex gap-2"><input id="n-email" name="email" type="email" placeholder="ban@example.com" class="field-dark min-w-0 flex-1" autocomplete="email" required aria-describedby="n-email-error"><button type="submit" class="btn-light shrink-0">Đăng ký</button></div>
+          <p id="n-email-error" class="field-error on-dark" data-error="email"></p>
+          <p class="mt-2 text-sm text-blush" data-newsletter-success hidden>Cảm ơn bạn! Hãy kiểm tra email xác nhận; sau khi bấm vào liên kết, bạn sẽ nhận được bản tin từ salon.</p>
+        </form>
+      </div>
+    </div>
+    <div class="border-t border-shell/15">
+      <div class="container-x flex flex-col gap-3 py-6 text-xs text-shell/70 sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; <span data-year>2026</span> Flora Hair</p>
+        <ul class="flex gap-5">
+          <li><a href="#" class="footer-link">Instagram</a></li>
+          <li><a href="#" class="footer-link">Facebook</a></li>
+          <li><a href="#" class="footer-link">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="khach-main.js"></script>
+</body>
+</html>

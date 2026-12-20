@@ -1,0 +1,623 @@
+/* ==========================================================================
+   Flora Hair — admin-style.css
+   Đồng bộ bảng màu & font chữ từ khach-style.css, bổ sung component cho web-admin
+   ========================================================================== */
+
+:root {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Playfair Display", "Bodoni Moda", "Didot", "Bodoni 72", ui-serif, Georgia, serif;
+
+  --color-shell: #eceee3;
+  --color-cream: #f8f9f4;
+  --color-blush: #ccd5b5;
+  --color-rose: #aab992;
+  --color-line: #c4ceb2;
+  --color-ink: #232d21;
+  --color-mute: #53614f;
+  --color-plum: #445c3f;
+  --color-plum-dark: #33462f;
+  --color-sage: #7d936c;
+  --color-gold: #9e8656;
+  --color-error: #a23a3a;
+
+  /* Màu trạng thái riêng cho trang quản lý */
+  --status-pending-bg: #f4ebd0;
+  --status-pending-text: #7a5c17;
+  --status-doing-bg: #dce6d5;
+  --status-doing-text: #33462f;
+  --status-done-bg: #445c3f;
+  --status-done-text: #ffffff;
+  --status-cancel-bg: #f2dede;
+  --status-cancel-text: #8c2d2d;
+
+  --spacing-18: 4.5rem;
+  --ease-soft: cubic-bezier(.2, .7, .2, 1);
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- 1. Base & Reset ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: 0;
+  border-color: currentColor;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  line-height: 1.5;
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-shell);
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+table { border-collapse: collapse; width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; background: transparent; margin: 0; padding: 0; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 2px solid var(--color-plum);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.font-display { font-family: var(--font-display); font-weight: 400; }
+.text-mute { color: var(--color-mute); }
+.text-plum { color: var(--color-plum); }
+.text-error { color: var(--color-error); }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+.container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-x { padding-inline: 2rem; }
+}
+
+/* ---------- 2. Header & Navigation ---------- */
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--color-line);
+  background-color: rgb(236 238 227 / 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.admin-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--spacing-18);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.brand-badge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  background-color: var(--color-blush);
+  color: var(--color-plum-dark);
+}
+
+.admin-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  overflow-x: auto;
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.5rem 0.875rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  color: rgb(35 45 33 / 0.82);
+  transition: background-color 180ms var(--ease-default), color 180ms var(--ease-default);
+}
+
+.nav-link:hover {
+  background-color: rgb(204 213 181 / 0.45);
+  color: var(--color-plum);
+}
+
+.nav-link[aria-current="page"] {
+  background-color: var(--color-plum);
+  color: #fff;
+  font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* ---------- 3. Buttons ---------- */
+.btn-primary,
+.btn-outline,
+.btn-soft,
+.btn-danger,
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 200ms var(--ease-default), border-color 200ms var(--ease-default), color 200ms var(--ease-default), transform 180ms var(--ease-soft);
+}
+
+.btn-primary,
+.btn-outline,
+.btn-soft,
+.btn-danger {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+.btn-sm {
+  padding: 0.42rem 0.9rem;
+  font-size: 0.8125rem;
+}
+
+.btn-primary {
+  background-color: var(--color-plum);
+  color: #fff;
+  box-shadow: 0 8px 18px -12px rgb(68 92 63 / 0.5);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-plum-dark);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  border: 1px solid var(--color-line);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--color-plum);
+  color: var(--color-plum);
+}
+
+.btn-soft {
+  background-color: var(--color-blush);
+  color: var(--color-plum-dark);
+}
+
+.btn-soft:hover:not(:disabled) {
+  background-color: var(--color-rose);
+  color: #fff;
+}
+
+.btn-danger {
+  border: 1px solid #dfb4b4;
+  background-color: #fff6f6;
+  color: var(--color-error);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: var(--color-error);
+  border-color: var(--color-error);
+  color: #fff;
+}
+
+/* ---------- 4. Layout & Cards ---------- */
+.admin-main {
+  flex: 1;
+  padding-block: 2rem 3.5rem;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-plum);
+}
+
+.page-title {
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.card {
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-cream);
+  box-shadow: 0 12px 32px -26px rgb(35 45 33 / 0.3);
+}
+
+.card-pad { padding: 1.25rem; }
+@media (min-width: 640px) {
+  .card-pad { padding: 1.5rem; }
+}
+
+/* KPI / Stats Cards */
+.kpi-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.kpi-card {
+  padding: 1.25rem 1.35rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-cream);
+}
+
+.kpi-label {
+  font-size: 0.8125rem;
+  color: var(--color-mute);
+}
+
+.kpi-value {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+.kpi-sub {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--color-mute);
+}
+
+/* ---------- 5. Toolbar, Filters & Forms ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding-inline: 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-cream);
+  font-size: 0.8125rem;
+  color: var(--color-ink);
+  transition: border-color 150ms, background-color 150ms, color 150ms;
+}
+
+.chip:hover { border-color: var(--color-plum); }
+.chip[aria-pressed="true"] {
+  border-color: var(--color-plum);
+  background-color: var(--color-plum);
+  color: #fff;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.field,
+.select-field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-line);
+  background-color: #fff;
+  padding: 0.625rem 0.9rem;
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+  transition: border-color 160ms, box-shadow 160ms;
+}
+
+.select-sm {
+  width: auto;
+  min-width: 9.5rem;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.8125rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--color-line);
+  background-color: #fff;
+}
+
+.field:focus,
+.select-field:focus,
+.select-sm:focus {
+  border-color: var(--color-plum);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(68 92 63 / 0.14);
+}
+
+.field-error {
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--color-error);
+}
+
+.field-error:empty { display: none; }
+
+/* ---------- 6. Data Table ---------- */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 52rem;
+  font-size: 0.875rem;
+}
+
+.admin-table thead th {
+  text-align: left;
+  padding: 0.875rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-mute);
+  background-color: rgb(204 213 181 / 0.28);
+  border-bottom: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+
+.admin-table tbody td {
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid rgb(196 206 178 / 0.55);
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+  background-color: rgb(204 213 181 / 0.14);
+}
+
+.booking-ref {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-plum-dark);
+}
+
+.empty-state {
+  padding: 2.75rem 1rem;
+  text-align: center;
+  color: var(--color-mute);
+  font-size: 0.9375rem;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pending { background-color: var(--status-pending-bg); color: var(--status-pending-text); }
+.status-doing   { background-color: var(--status-doing-bg);   color: var(--status-doing-text); }
+.status-done    { background-color: var(--status-done-bg);    color: var(--status-done-text); }
+.status-cancel  { background-color: var(--status-cancel-bg);  color: var(--status-cancel-text); }
+
+/* ---------- 7. Attendance (Chấm công 1 chạm) ---------- */
+.attendance-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .attendance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .attendance-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.staff-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-cream);
+}
+
+.staff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.staff-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.shift-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0.875rem;
+  background-color: rgb(236 238 227 / 0.7);
+  font-size: 0.8125rem;
+}
+
+.shift-times strong {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.shift-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+/* ---------- 8. Login Page ---------- */
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background-image: radial-gradient(60% 70% at 50% 0%, var(--color-blush), transparent);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 26rem;
+  padding: 2.25rem 2rem;
+  border-radius: 1.75rem;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-cream);
+  box-shadow: 0 24px 50px -30px rgb(35 45 33 / 0.35);
+}
+
+/* ---------- 9. Modal (Đổi mật khẩu) ---------- */
+.admin-modal {
+  margin: auto;
+  width: min(26rem, calc(100% - 2rem));
+  padding: 1.75rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+.admin-modal::backdrop {
+  background: rgb(35 45 33 / 0.55);
+  backdrop-filter: blur(4px);
+}
+
+/* ---------- 10. Toast Notification ---------- */
+.toast {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background-color: var(--color-ink);
+  color: var(--color-shell);
+  font-size: 0.875rem;
+  box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 11. Stats Bar ---------- */
+.stat-bar-track {
+  height: 0.5rem;
+  width: 100%;
+  border-radius: 9999px;
+  background-color: rgb(204 213 181 / 0.45);
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--color-plum);
+}
+
+.admin-footer {
+  border-top: 1px solid var(--color-line);
+  padding-block: 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--color-mute);
+}
