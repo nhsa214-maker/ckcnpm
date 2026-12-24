@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;display=swap">
   <link rel="stylesheet" href="admin-style.css">
   <style>
-    /* Ô chọn trạng thái trực tiếp tại cột Trạng thái */
     .status-select {
       appearance: none;
       -webkit-appearance: none;
@@ -41,6 +40,60 @@
       background-color: #fff;
       color: var(--color-ink);
       font-weight: 500;
+    }
+
+    .multi-staff {
+      position: relative;
+      display: inline-block;
+      min-width: 10rem;
+    }
+    .multi-staff summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid var(--color-line);
+      border-radius: 0.5rem;
+      background-color: #fff;
+      font-size: 0.8125rem;
+      color: var(--color-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 12rem;
+    }
+    .multi-staff summary::-webkit-details-marker { display: none; }
+    .multi-staff[open] summary {
+      border-color: var(--color-plum);
+      box-shadow: 0 0 0 2px rgb(68 92 63 / 0.15);
+    }
+    .multi-staff-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      z-index: 30;
+      min-width: 11.5rem;
+      padding: 0.45rem;
+      background-color: #fff;
+      border: 1px solid var(--color-line);
+      border-radius: 0.65rem;
+      box-shadow: 0 10px 24px rgb(0 0 0 / 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .multi-staff-opt {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.45rem;
+      border-radius: 0.4rem;
+      font-size: 0.8125rem;
+      cursor: pointer;
+    }
+    .multi-staff-opt:hover { background-color: var(--color-blush); }
+    .multi-staff-opt input {
+      accent-color: var(--color-plum);
+      cursor: pointer;
     }
   </style>
 </head>
@@ -220,15 +273,38 @@
           }
         }
 
-        function buildStaffOptions(selectedId) {
+        function getBookingStaffIds(b) {
+          if (Array.isArray(b.doneByIds) && b.doneByIds.length) return b.doneByIds;
+          return b.doneById ? [b.doneById] : [];
+        }
+
+        function buildStaffMultiSelect(b, isCancel) {
+          var selectedIds = getBookingStaffIds(b);
           var staff = api.getStaff();
-          var html = '<option value="">— Chọn nhân viên —</option>';
-          for (var i = 0; i < staff.length; i++) {
-            var s = staff[i];
-            var sel = s.id === selectedId ? ' selected' : '';
-            html += '<option value="' + api.esc(s.id) + '"' + sel + '>' + api.esc(s.name) + '</option>';
+          var labelText = selectedIds.length
+            ? selectedIds.map(function (id) { return api.getStaffName(id); }).join(', ')
+            : '— Chọn nhân viên —';
+
+          if (isCancel) {
+            return '<span class="text-mute" style="font-size:0.8125rem;">' + api.esc(labelText) + '</span>';
           }
-          return html;
+
+          var opts = staff.map(function (s) {
+            var checked = selectedIds.indexOf(s.id) !== -1 ? ' checked' : '';
+            return (
+              '<label class="multi-staff-opt">' +
+                '<input type="checkbox" data-staff-check="' + api.esc(b.ref) + '" value="' + api.esc(s.id) + '"' + checked + '>' +
+                '<span>' + api.esc(s.name) + '</span>' +
+              '</label>'
+            );
+          }).join('');
+
+          return (
+            '<details class="multi-staff" data-staff-box="' + api.esc(b.ref) + '">' +
+              '<summary title="' + api.esc(labelText) + '">' + api.esc(labelText) + '</summary>' +
+              '<div class="multi-staff-menu">' + opts + '</div>' +
+            '</details>'
+          );
         }
 
         function buildStatusOptions(currentStatus) {
@@ -242,7 +318,6 @@
         function render() {
           var all = api.getBookings();
 
-          // Cập nhật KPI
           var countPending = 0, countDoing = 0, countDone = 0;
           all.forEach(function (b) {
             var st = normalizeStatus(b.status);
@@ -255,7 +330,6 @@
           document.getElementById('kpi-doing').textContent = countDoing;
           document.getElementById('kpi-done').textContent = countDone;
 
-          // Lọc danh sách
           var q = state.query.toLowerCase();
           var filtered = all.filter(function (b) {
             var st = normalizeStatus(b.status);
@@ -292,11 +366,7 @@
                   '<div class="text-mute" style="font-size:0.8125rem;">' + api.esc(b.time || '') + '</div>' +
                 '</td>' +
                 '<td class="tabular-nums" style="font-weight:500;">' + api.money(total) + '</td>' +
-                '<td>' +
-                  '<select class="select-sm" data-assign-staff="' + api.esc(b.ref) + '"' + (isCancel ? ' disabled' : '') + ' aria-label="Chọn nhân viên phụ trách">' +
-                    buildStaffOptions(b.doneById || '') +
-                  '</select>' +
-                '</td>' +
+                '<td>' + buildStaffMultiSelect(b, isCancel) + '</td>' +
                 '<td>' +
                   '<select class="status-select ' + meta.cls + '" data-change-status="' + api.esc(b.ref) + '" aria-label="Chọn trạng thái lịch hẹn ' + api.esc(b.ref) + '">' +
                     buildStatusOptions(st) +
@@ -307,21 +377,25 @@
           }).join('');
         }
 
-        // Lắng nghe đổi nhân viên phụ trách & đổi trạng thái trực tiếp
         tbody.addEventListener('change', function (e) {
-          var staffSel = e.target.closest('[data-assign-staff]');
-          if (staffSel) {
-            var ref = staffSel.getAttribute('data-assign-staff');
-            var staffId = staffSel.value;
-            var staffObj = api.getStaff().filter(function (s) { return s.id === staffId; })[0];
+          var staffCheck = e.target.closest('[data-staff-check]');
+          if (staffCheck) {
+            var ref = staffCheck.getAttribute('data-staff-check');
+            var box = staffCheck.closest('[data-staff-box]');
+            var checkedIds = Array.prototype.slice.call(
+              box.querySelectorAll('input[type="checkbox"]:checked')
+            ).map(function (el) { return el.value; });
+
+            var names = checkedIds.map(function (id) { return api.getStaffName(id); });
 
             updateBooking(ref, function (b) {
-              b.doneById = staffObj ? staffObj.id : '';
-              b.doneByName = staffObj ? staffObj.name : '';
-              if (staffObj && (!b.status || b.status === 'pending')) {
+              b.doneByIds = checkedIds;
+              b.doneById = checkedIds[0] || '';
+              b.doneByName = names.join(', ');
+              if (checkedIds.length && (!b.status || b.status === 'pending')) {
                 b.status = 'doing';
               }
-            }, staffObj ? ('Đã phân công cho ' + staffObj.name) : 'Đã bỏ phân công nhân viên');
+            }, checkedIds.length ? ('Đã phân công: ' + names.join(', ')) : 'Đã bỏ phân công nhân viên');
             return;
           }
 
@@ -342,7 +416,6 @@
           }
         });
 
-        // Bộ lọc
         statusChips.forEach(function (chip) {
           chip.addEventListener('click', function () {
             state.status = chip.getAttribute('data-status-filter');
@@ -367,7 +440,6 @@
           render();
         });
 
-        // Lắng nghe đồng bộ realtime khi tab web-khach đặt lịch mới
         window.addEventListener('storage', function (e) {
           if (e.key === null || e.key === api.KEYS.BOOKINGS || e.key === api.KEYS.USERS) {
             render();

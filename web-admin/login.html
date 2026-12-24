@@ -3,13 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Đăng nhập quản lý — Flora Hair</title>
+  <title>Đăng nhập — Flora Hair</title>
   <meta name="theme-color" content="#eceee3">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23eceee3'/%3E%3Cg transform='translate(16 16) scale(0.88) translate(-16 -16)'%3E%3Cellipse cx='16' cy='8.6' rx='4.6' ry='7.2' fill='%23445c3f' transform='rotate(0 16 16)' opacity='0.55'/%3E%3Cellipse cx='16' cy='8.6' rx='4.6' ry='7.2' fill='%23445c3f' transform='rotate(72 16 16)' opacity='0.64'/%3E%3Cellipse cx='16' cy='8.6' rx='4.6' ry='7.2' fill='%23445c3f' transform='rotate(144 16 16)' opacity='0.73'/%3E%3Cellipse cx='16' cy='8.6' rx='4.6' ry='7.2' fill='%23445c3f' transform='rotate(216 16 16)' opacity='0.82'/%3E%3Cellipse cx='16' cy='8.6' rx='4.6' ry='7.2' fill='%23445c3f' transform='rotate(288 16 16)' opacity='0.91'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23eceee3'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;display=swap">
   <link rel="stylesheet" href="admin-style.css">
+  <style>
+    .forgot-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--color-plum);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .forgot-link:hover { opacity: 0.8; }
+
+    .sms-toast {
+      position: fixed;
+      top: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      z-index: 9999;
+      width: min(24rem, calc(100vw - 2rem));
+      background-color: #1f2920;
+      color: #f8f9f4;
+      border-radius: 1rem;
+      padding: 0.9rem 1.1rem;
+      box-shadow: 0 18px 40px rgb(0 0 0 / 0.28);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+    .sms-toast.is-visible {
+      transform: translateX(-50%) translateY(0);
+    }
+    .sms-badge {
+      flex-shrink: 0;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0.55rem;
+      background-color: #445c3f;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+    .sms-otp-code {
+      display: inline-block;
+      margin: 0 0.15rem;
+      padding: 0.05rem 0.45rem;
+      border-radius: 0.35rem;
+      background-color: rgb(255 255 255 / 0.16);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #d9f0c7;
+    }
+    .otp-input {
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+    }
+    .step-indicator {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .step-dot {
+      height: 0.25rem;
+      flex: 1;
+      border-radius: 9999px;
+      background-color: var(--color-line);
+    }
+    .step-dot.is-active { background-color: var(--color-plum); }
+  </style>
 </head>
 <body data-page="login" class="login-page">
   <main class="login-card">
@@ -22,19 +98,22 @@
         <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(288 16 16)" opacity="0.91"/>
         <circle cx="16" cy="16" r="3.4" fill="#f8f9f4"/>
       </svg>
-      <span class="brand-badge" style="margin-top:0.75rem;">Cổng quản lý</span>
+      <span class="brand-badge" style="margin-top:0.75rem;">Cổng nội bộ</span>
       <h1 class="font-display" style="margin-top:0.5rem; font-size:2rem; letter-spacing:-0.02em;">Flora Hair</h1>
-      <p class="text-mute" style="margin-top:0.35rem; font-size:0.875rem;">Đăng nhập để điều phối lịch hẹn, chấm công và xem thống kê.</p>
+      <p class="text-mute" style="margin-top:0.35rem; font-size:0.875rem;">Đăng nhập quản lý hoặc nhân viên để xem lịch hẹn và chấm công.</p>
     </div>
 
     <form id="login-form" novalidate style="display:flex; flex-direction:column; gap:1rem;">
       <div>
         <label for="username" class="field-label">Tài khoản</label>
-        <input id="username" name="username" type="text" class="field" autocomplete="username" placeholder="admin" required>
+        <input id="username" name="username" type="text" class="field" autocomplete="username" placeholder="admin hoặc manh, hnam..." required>
       </div>
 
       <div>
-        <label for="password" class="field-label">Mật khẩu</label>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+          <label for="password" class="field-label" style="margin-bottom:0;">Mật khẩu</label>
+          <button type="button" id="open-forgot" class="forgot-link">Quên mật khẩu?</button>
+        </div>
         <input id="password" name="password" type="password" class="field" autocomplete="current-password" placeholder="••••••••" required>
       </div>
 
@@ -45,10 +124,70 @@
       </button>
     </form>
 
-    <p class="text-mute" style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--color-line); font-size:0.8125rem; text-align:center;">
-      Mặc định: <strong style="color:var(--color-ink);">admin</strong> / <strong style="color:var(--color-ink);">123456</strong>
-    </p>
+    <div class="text-mute" style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--color-line); font-size:0.78rem; text-align:center; line-height:1.6;">
+      <div>Quản lý: <strong style="color:var(--color-ink);">admin</strong> / <strong style="color:var(--color-ink);">123456</strong></div>
+      <div>Nhân viên: <strong style="color:var(--color-ink);">manh, hnam, klinh, tkiet, ttruc</strong> / <strong style="color:var(--color-ink);">123456</strong></div>
+    </div>
   </main>
+
+  <dialog id="forgot-modal" class="admin-modal" aria-labelledby="forgot-title" style="max-width:24rem;">
+    <div id="sms-toast" class="sms-toast" role="status" aria-live="polite">
+      <div class="sms-badge" aria-hidden="true">💬</div>
+      <div style="font-size:0.8125rem; line-height:1.45;">
+        <div style="font-weight:600; color:#dce6d5; margin-bottom:0.15rem;">Tin nhắn SMS (Mô phỏng) · Flora Hair</div>
+        <div id="sms-toast-body"></div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+      <h2 id="forgot-title" class="font-display" style="font-size:1.45rem;">Quên mật khẩu</h2>
+      <button type="button" id="close-forgot" class="btn-outline btn-sm" style="padding:0.2rem 0.6rem;">Đóng</button>
+    </div>
+
+    <div class="step-indicator" aria-hidden="true">
+      <div class="step-dot is-active" id="dot-1"></div>
+      <div class="step-dot" id="dot-2"></div>
+      <div class="step-dot" id="dot-3"></div>
+    </div>
+
+    <form id="forgot-step-1" style="display:flex; flex-direction:column; gap:0.85rem;">
+      <p class="text-mute" style="font-size:0.8125rem;">Nhập tên tài khoản để nhận mã xác nhận OTP 6 số (mô phỏng SMS).</p>
+      <div>
+        <label for="fg-username" class="field-label">Tên tài khoản</label>
+        <input id="fg-username" type="text" class="field" placeholder="VD: manh, hnam, admin" required>
+      </div>
+      <p id="fg-err-1" class="field-error" role="alert"></p>
+      <button type="submit" class="btn-primary" style="width:100%;">Gửi mã OTP</button>
+    </form>
+
+    <form id="forgot-step-2" style="display:none; flex-direction:column; gap:0.85rem;">
+      <p class="text-mute" style="font-size:0.8125rem;">Mã OTP đã được gửi tới thông báo SMS mô phỏng ở góc trên màn hình cho tài khoản <strong id="fg-target-name" style="color:var(--color-ink);"></strong>.</p>
+      <div>
+        <label for="fg-otp" class="field-label">Nhập mã OTP (6 chữ số)</label>
+        <input id="fg-otp" type="text" inputmode="numeric" maxlength="6" class="field otp-input" placeholder="000000" required>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem;">
+        <span class="text-mute">Hiệu lực: <strong id="fg-countdown" class="tabular-nums" style="color:var(--color-ink);">60s</strong></span>
+        <button type="button" id="fg-resend" class="forgot-link" disabled>Gửi lại mã</button>
+      </div>
+      <p id="fg-err-2" class="field-error" role="alert"></p>
+      <button type="submit" class="btn-primary" style="width:100%;">Xác nhận mã OTP</button>
+    </form>
+
+    <form id="forgot-step-3" style="display:none; flex-direction:column; gap:0.85rem;">
+      <p class="text-mute" style="font-size:0.8125rem;">Xác thực thành công! Hãy đặt mật khẩu mới (tối thiểu 6 ký tự).</p>
+      <div>
+        <label for="fg-new-pw" class="field-label">Mật khẩu mới</label>
+        <input id="fg-new-pw" type="password" class="field" minlength="6" placeholder="••••••••" required>
+      </div>
+      <div>
+        <label for="fg-confirm-pw" class="field-label">Nhập lại mật khẩu mới</label>
+        <input id="fg-confirm-pw" type="password" class="field" minlength="6" placeholder="••••••••" required>
+      </div>
+      <p id="fg-err-3" class="field-error" role="alert"></p>
+      <button type="submit" class="btn-primary" style="width:100%;">Lưu mật khẩu mới</button>
+    </form>
+  </dialog>
 
   <script src="admin-main.js"></script>
   <script>
@@ -58,9 +197,9 @@
         var api = window.FLORA_ADMIN;
         if (!api) return;
 
-        // Nếu đã đăng nhập rồi thì chuyển thẳng vào trang điều phối
-        if (api.isLoggedIn()) {
-          window.location.replace('index.html');
+        var sess = api.getSession();
+        if (sess) {
+          window.location.replace(sess.role === 'staff' ? 'staff.html' : 'index.html');
           return;
         }
 
@@ -82,14 +221,180 @@
           btn.disabled = true;
           btn.textContent = 'Đang kiểm tra...';
 
-          api.login(username, password).then(function (ok) {
-            if (ok) {
-              window.location.replace('index.html');
+          api.login(username, password).then(function (res) {
+            if (res && res.ok) {
+              window.location.replace(res.role === 'staff' ? 'staff.html' : 'index.html');
             } else {
               errEl.textContent = 'Tài khoản hoặc mật khẩu không đúng.';
               btn.disabled = false;
               btn.textContent = 'Đăng nhập';
             }
+          });
+        });
+
+        var modal = document.getElementById('forgot-modal');
+        var openForgot = document.getElementById('open-forgot');
+        var closeForgot = document.getElementById('close-forgot');
+
+        var step1 = document.getElementById('forgot-step-1');
+        var step2 = document.getElementById('forgot-step-2');
+        var step3 = document.getElementById('forgot-step-3');
+        var dot1 = document.getElementById('dot-1');
+        var dot2 = document.getElementById('dot-2');
+        var dot3 = document.getElementById('dot-3');
+
+        var err1 = document.getElementById('fg-err-1');
+        var err2 = document.getElementById('fg-err-2');
+        var err3 = document.getElementById('fg-err-3');
+
+        var countdownEl = document.getElementById('fg-countdown');
+        var resendBtn = document.getElementById('fg-resend');
+        var smsToast = document.getElementById('sms-toast');
+        var smsBody = document.getElementById('sms-toast-body');
+
+        var otpState = {
+          username: '',
+          code: '',
+          expiresAt: 0,
+          timer: null,
+          smsTimer: null
+        };
+
+        function setStep(num) {
+          step1.style.display = num === 1 ? 'flex' : 'none';
+          step2.style.display = num === 2 ? 'flex' : 'none';
+          step3.style.display = num === 3 ? 'flex' : 'none';
+          dot1.classList.toggle('is-active', num >= 1);
+          dot2.classList.toggle('is-active', num >= 2);
+          dot3.classList.toggle('is-active', num >= 3);
+        }
+
+        function stopCountdown() {
+          clearInterval(otpState.timer);
+          otpState.timer = null;
+        }
+
+        function sendSimulatedOTP(username) {
+          var code = String(Math.floor(100000 + Math.random() * 900000));
+          otpState.username = username;
+          otpState.code = code;
+          otpState.expiresAt = Date.now() + 60000;
+
+          smsBody.innerHTML = 'Mã xác nhận OTP của bạn là <span class="sms-otp-code">' + code + '</span>. Có hiệu lực trong 60 giây.';
+          smsToast.classList.add('is-visible');
+          clearTimeout(otpState.smsTimer);
+          otpState.smsTimer = setTimeout(function () {
+            smsToast.classList.remove('is-visible');
+          }, 9000);
+
+          stopCountdown();
+          resendBtn.disabled = true;
+          resendBtn.style.opacity = '0.45';
+
+          function tick() {
+            var left = Math.max(0, Math.ceil((otpState.expiresAt - Date.now()) / 1000));
+            countdownEl.textContent = left + 's';
+            if (left <= 0) {
+              stopCountdown();
+              resendBtn.disabled = false;
+              resendBtn.style.opacity = '1';
+            }
+          }
+          tick();
+          otpState.timer = setInterval(tick, 1000);
+        }
+
+        openForgot.addEventListener('click', function () {
+          step1.reset();
+          step2.reset();
+          step3.reset();
+          err1.textContent = '';
+          err2.textContent = '';
+          err3.textContent = '';
+          smsToast.classList.remove('is-visible');
+          stopCountdown();
+          setStep(1);
+          modal.showModal();
+        });
+
+        closeForgot.addEventListener('click', function () {
+          stopCountdown();
+          smsToast.classList.remove('is-visible');
+          modal.close();
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) {
+            stopCountdown();
+            smsToast.classList.remove('is-visible');
+            modal.close();
+          }
+        });
+
+        step1.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var u = document.getElementById('fg-username').value.trim();
+          if (!u) {
+            err1.textContent = 'Vui lòng nhập tên tài khoản.';
+            return;
+          }
+          err1.textContent = '';
+          api.findAccountByUsername(u).then(function (acc) {
+            if (!acc) {
+              err1.textContent = 'Không tìm thấy tài khoản "' + u + '".';
+              return;
+            }
+            document.getElementById('fg-target-name').textContent = acc.username;
+            sendSimulatedOTP(acc.username);
+            setStep(2);
+          });
+        });
+
+        resendBtn.addEventListener('click', function () {
+          if (resendBtn.disabled) return;
+          err2.textContent = '';
+          sendSimulatedOTP(otpState.username);
+        });
+
+        step2.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var entered = document.getElementById('fg-otp').value.trim();
+          if (Date.now() > otpState.expiresAt) {
+            err2.textContent = 'Mã OTP đã hết hạn. Vui lòng bấm "Gửi lại mã".';
+            return;
+          }
+          if (entered !== otpState.code) {
+            err2.textContent = 'Mã OTP không chính xác. Vui lòng kiểm tra thông báo SMS.';
+            return;
+          }
+          err2.textContent = '';
+          stopCountdown();
+          smsToast.classList.remove('is-visible');
+          setStep(3);
+        });
+
+        step3.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var pw1 = document.getElementById('fg-new-pw').value;
+          var pw2 = document.getElementById('fg-confirm-pw').value;
+          if (pw1.length < 6) {
+            err3.textContent = 'Mật khẩu mới phải có ít nhất 6 ký tự.';
+            return;
+          }
+          if (pw1 !== pw2) {
+            err3.textContent = 'Mật khẩu nhập lại không khớp.';
+            return;
+          }
+          err3.textContent = '';
+          api.resetPasswordByUsername(otpState.username, pw1).then(function (res) {
+            if (!res.ok) {
+              err3.textContent = res.message;
+              return;
+            }
+            modal.close();
+            form.elements.username.value = otpState.username;
+            form.elements.password.value = '';
+            api.showToast(res.message);
           });
         });
       });

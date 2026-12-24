@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Công việc của tôi — Flora Hair</title>
+  <meta name="theme-color" content="#eceee3">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23eceee3'/%3E%3Cg transform='translate(16 16) scale(0.88) translate(-16 -16)'%3E%3Cellipse cx='16' cy='8.6' rx='4.6' ry='7.2' fill='%23445c3f' transform='rotate(0 16 16)' opacity='0.55'/%3E%3Cellipse cx='16' cy='8.6' rx='4.6' ry='7.2' fill='%23445c3f' transform='rotate(72 16 16)' opacity='0.64'/%3E%3Cellipse cx='16' cy='8.6' rx='4.6' ry='7.2' fill='%23445c3f' transform='rotate(144 16 16)' opacity='0.73'/%3E%3Cellipse cx='16' cy='8.6' rx='4.6' ry='7.2' fill='%23445c3f' transform='rotate(216 16 16)' opacity='0.82'/%3E%3Cellipse cx='16' cy='8.6' rx='4.6' ry='7.2' fill='%23445c3f' transform='rotate(288 16 16)' opacity='0.91'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23eceee3'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;display=swap">
+  <link rel="stylesheet" href="admin-style.css">
+  <style>
+    .status-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border-radius: 9999px;
+      padding: 0.3rem 1.7rem 0.3rem 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background-repeat: no-repeat;
+      background-position: right 0.55rem center;
+      background-size: 0.6rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%2353614f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
+    }
+    .status-select.status-done {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
+    }
+    .status-select option { background:#fff; color:var(--color-ink); }
+  </style>
+</head>
+<body data-page="staff">
+  <header class="admin-header">
+    <div class="container-x admin-header-inner">
+      <a href="staff.html" class="brand" aria-label="Trang nhân viên Flora Hair">
+        <svg viewBox="0 0 32 32" style="width:2rem; height:2rem; color:var(--color-plum);" aria-hidden="true">
+          <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(0 16 16)" opacity="0.55"/>
+          <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(72 16 16)" opacity="0.64"/>
+          <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(144 16 16)" opacity="0.73"/>
+          <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(216 16 16)" opacity="0.82"/>
+          <ellipse cx="16" cy="8.6" rx="4.6" ry="7.2" fill="currentColor" transform="rotate(288 16 16)" opacity="0.91"/>
+          <circle cx="16" cy="16" r="3.4" fill="#eceee3"/>
+        </svg>
+        <span class="brand-name">Flora</span>
+        <span class="brand-badge">Nhân viên</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn-outline btn-sm" data-open-password>Đổi mật khẩu</button>
+        <button type="button" class="btn-danger btn-sm" data-logout>Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container-x">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Xin chào</p>
+          <h1 class="page-title" id="staff-greeting">Lịch hẹn của tôi</h1>
+        </div>
+      </div>
+
+      <!-- KPI nhanh của nhân viên -->
+      <section class="kpi-grid" aria-label="Tổng quan lịch hẹn">
+        <div class="kpi-card">
+          <p class="kpi-label">Lịch hẹn phụ trách</p>
+          <p class="kpi-value tabular-nums" id="kpi-my-bookings">0</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Chờ xử lý / Đang làm</p>
+          <p class="kpi-value tabular-nums" id="kpi-my-bookings-open">0</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Đơn đã hoàn thành</p>
+          <p class="kpi-value tabular-nums" id="kpi-my-bookings-done">0</p>
+        </div>
+      </section>
+
+      <!-- Lịch hẹn được phân công -->
+      <section>
+        <h2 class="font-display" style="font-size:1.5rem; margin-bottom:0.875rem;">Lịch hẹn khách bạn phụ trách</h2>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="admin-table" style="min-width:44rem;">
+              <thead>
+                <tr>
+                  <th>Mã đơn</th>
+                  <th>Khách hàng</th>
+                  <th>Dịch vụ</th>
+                  <th>Ngày &amp; giờ</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="my-bookings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="admin-footer">
+    <div class="container-x" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+      <span>© 2026 Flora Hair — Cổng nhân viên</span>
+      <span>Trạng thái bạn cập nhật sẽ đồng bộ thẳng sang Admin</span>
+    </div>
+  </footer>
+
+  <!-- Modal đổi mật khẩu -->
+  <dialog id="password-modal" class="admin-modal" aria-labelledby="pw-modal-title">
+    <h2 id="pw-modal-title" class="font-display" style="font-size:1.5rem; margin-bottom:1rem;">Đổi mật khẩu cá nhân</h2>
+    <form style="display:flex; flex-direction:column; gap:0.875rem;">
+      <div>
+        <label for="old-pw" class="field-label">Mật khẩu hiện tại</label>
+        <input id="old-pw" name="oldPassword" type="password" class="field" required autocomplete="current-password">
+      </div>
+      <div>
+        <label for="new-pw" class="field-label">Mật khẩu mới (tối thiểu 6 ký tự)</label>
+        <input id="new-pw" name="newPassword" type="password" class="field" required minlength="6" autocomplete="new-password">
+      </div>
+      <div>
+        <label for="confirm-pw" class="field-label">Nhập lại mật khẩu mới</label>
+        <input id="confirm-pw" name="confirmPassword" type="password" class="field" required minlength="6" autocomplete="new-password">
+      </div>
+      <p class="field-error" data-pw-error role="alert"></p>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.5rem;">
+        <button type="button" class="btn-outline btn-sm" data-close-modal>Hủy</button>
+        <button type="submit" class="btn-primary btn-sm">Lưu mật khẩu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="admin-main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      document.addEventListener('DOMContentLoaded', function () {
+        var api = window.FLORA_ADMIN;
+        var sess = api && api.getSession();
+        if (!api || !sess) return;
+
+        document.getElementById('staff-greeting').textContent = 'Xin chào, ' + (sess.name || sess.username);
+
+        var bookingsTbody = document.getElementById('my-bookings-tbody');
+
+        function render() {
+          var myBookings = api.getBookings().filter(function (b) {
+            var ids = Array.isArray(b.doneByIds) ? b.doneByIds : (b.doneById ? [b.doneById] : []);
+            return ids.indexOf(sess.id) !== -1;
+          });
+
+          document.getElementById('kpi-my-bookings').textContent = myBookings.length;
+          document.getElementById('kpi-my-bookings-open').textContent = myBookings.filter(function (b) { return b.status !== 'done' && b.status !== 'cancelled' && b.status !== 'canceled'; }).length;
+          document.getElementById('kpi-my-bookings-done').textContent = myBookings.filter(function (b) { return b.status === 'done'; }).length;
+
+          if (!myBookings.length) {
+            bookingsTbody.innerHTML = '<tr><td colspan="5" class="empty-state">Bạn chưa được phân công lịch hẹn nào.</td></tr>';
+            return;
+          }
+
+          bookingsTbody.innerHTML = myBookings.map(function (b) {
+            var meta = api.statusMeta(b.status);
+            return (
+              '<tr>' +
+                '<td><span class="booking-ref">' + api.esc(b.ref || '—') + '</span></td>' +
+                '<td>' +
+                  '<div style="font-weight:500;">' + api.esc(b.customer || 'Khách lẻ') + '</div>' +
+                  '<div class="text-mute" style="font-size:0.8125rem;">' + api.esc(b.phone || '') + '</div>' +
+                '</td>' +
+                '<td>' + api.esc(api.serviceNames(b.services)) + '</td>' +
+                '<td class="tabular-nums">' + api.esc(api.formatDateVN(b.date)) + ' · ' + api.esc(b.time || '') + '</td>' +
+                '<td>' +
+                  '<select class="status-select ' + meta.cls + '" data-booking-status="' + api.esc(b.ref) + '">' +
+                    '<option value="pending"' + (b.status === 'pending' || !b.status ? ' selected' : '') + '>Chờ xử lý</option>' +
+                    '<option value="doing"' + (b.status === 'doing' ? ' selected' : '') + '>Đang làm</option>' +
+                    '<option value="done"' + (b.status === 'done' ? ' selected' : '') + '>Hoàn thành</option>' +
+                  '</select>' +
+                '</td>' +
+              '</tr>'
+            );
+          }).join('');
+        }
+
+        bookingsTbody.addEventListener('change', function (e) {
+          var sel = e.target.closest('[data-booking-status]');
+          if (!sel) return;
+          var ref = sel.getAttribute('data-booking-status');
+          var list = api.getBookings();
+          list.forEach(function (b) {
+            if (b.ref === ref) {
+              b.status = sel.value;
+              b.doneAt = sel.value === 'done' ? new Date().toISOString() : '';
+            }
+          });
+          api.saveBookings(list);
+          api.showToast('Đã cập nhật lịch hẹn ' + ref);
+          render();
+        });
+
+        window.addEventListener('storage', function (e) {
+          if (e.key === null || e.key === api.KEYS.BOOKINGS) render();
+        });
+
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>

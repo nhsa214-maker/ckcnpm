@@ -193,13 +193,11 @@
             );
           }).join('');
 
-          // Cập nhật KPI
           document.getElementById('kpi-staff').textContent = staffList.length;
           document.getElementById('kpi-working').textContent = working;
           document.getElementById('kpi-finished').textContent = finished;
           document.getElementById('kpi-hours').textContent = (Math.round(totalHours * 100) / 100) + 'h';
 
-          // Cập nhật bảng tổng hợp
           tbody.innerHTML = staffList.map(function (s) {
             var rec = records[s.id] || { checkIn: '', checkOut: '' };
             var st = getStatus(rec);

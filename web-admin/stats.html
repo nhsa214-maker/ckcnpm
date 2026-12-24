@@ -194,7 +194,6 @@
           }, 0);
           var avgOrder = doneBookings.length ? Math.round(totalRevenue / doneBookings.length) : 0;
 
-          // Tính chấm công theo nhân viên trong kỳ
           var attByStaff = {};
           var totalWorkHours = 0;
           Object.keys(attAll).forEach(function (ymd) {
@@ -211,7 +210,6 @@
           });
           totalWorkHours = Math.round(totalWorkHours * 100) / 100;
 
-          // Cập nhật KPI
           document.getElementById('kpi-revenue').textContent = api.money(totalRevenue);
           document.getElementById('kpi-period-label').textContent = periodLabel(currentPeriod);
           document.getElementById('kpi-done-count').textContent = doneBookings.length;
@@ -219,7 +217,6 @@
           document.getElementById('kpi-avg').textContent = api.money(avgOrder);
           document.getElementById('kpi-work-hours').textContent = totalWorkHours + 'h';
 
-          // Thống kê theo nhân viên
           var revByStaff = {};
           doneBookings.forEach(function (b) {
             var sid = b.doneById || '';
@@ -252,7 +249,6 @@
             );
           }).join('');
 
-          // Thống kê theo dịch vụ
           var svcMap = {};
           var totalSvcCount = 0;
           doneBookings.forEach(function (b) {

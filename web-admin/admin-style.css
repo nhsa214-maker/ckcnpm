@@ -1,6 +1,6 @@
 /* ==========================================================================
    Flora Hair — admin-style.css
-   Đồng bộ bảng màu & font chữ từ khach-style.css, bổ sung component cho web-admin
+   Đồng bộ bảng màu & font chữ từ khach-style.css, tối ưu Desktop + Mobile
    ========================================================================== */
 
 :root {
@@ -47,11 +47,14 @@ html {
   -webkit-text-size-adjust: 100%;
   line-height: 1.5;
   font-family: var(--font-sans);
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
   background-color: var(--color-shell);
@@ -101,6 +104,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   position: sticky;
   top: 0;
   z-index: 40;
+  width: 100%;
   border-bottom: 1px solid var(--color-line);
   background-color: rgb(236 238 227 / 0.94);
   backdrop-filter: blur(12px);
@@ -112,7 +116,8 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  height: var(--spacing-18);
+  min-height: var(--spacing-18);
+  padding-block: 0.5rem;
 }
 
 .brand {
@@ -137,6 +142,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   border-radius: 9999px;
   background-color: var(--color-blush);
   color: var(--color-plum-dark);
+  white-space: nowrap;
 }
 
 .admin-nav {
@@ -144,6 +150,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   align-items: center;
   gap: 0.25rem;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .nav-link {
@@ -250,6 +257,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 /* ---------- 4. Layout & Cards ---------- */
 .admin-main {
   flex: 1;
+  width: 100%;
   padding-block: 2rem 3.5rem;
 }
 
@@ -273,12 +281,14 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .page-title {
   margin-top: 0.25rem;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
 .card {
+  width: 100%;
+  overflow: hidden;
   border-radius: 1.25rem;
   border: 1px solid var(--color-line);
   background-color: var(--color-cream);
@@ -302,6 +312,13 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+/* Khi chỉ có đúng 3 thẻ KPI (trang nhân viên): chia đều 3 cột trên tablet/desktop */
+@media (min-width: 640px) {
+  .kpi-grid:has(.kpi-card:nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .kpi-card {
   padding: 1.25rem 1.35rem;
   border-radius: 1.25rem;
@@ -317,7 +334,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .kpi-value {
   margin-top: 0.35rem;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
   line-height: 1.15;
   color: var(--color-ink);
 }
@@ -415,6 +432,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .table-wrap {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .admin-table {
@@ -455,6 +473,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--color-plum-dark);
+  white-space: nowrap;
 }
 
 .empty-state {
@@ -616,8 +635,105 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 
 .admin-footer {
+  width: 100%;
   border-top: 1px solid var(--color-line);
   padding-block: 1.25rem;
   font-size: 0.8125rem;
   color: var(--color-mute);
+}
+
+/* ---------- 12. Responsive (Mobile <= 767px) ---------- */
+@media (max-width: 767px) {
+  .container-x {
+    padding-inline: 1rem;
+  }
+
+  /* Header tự xuống dòng gọn gàng, không cắt nút Đăng xuất */
+  .admin-header-inner {
+    flex-wrap: wrap;
+    padding-block: 0.75rem;
+    gap: 0.625rem 0.75rem;
+  }
+
+  .brand {
+    gap: 0.5rem;
+  }
+
+  .brand-name {
+    font-size: 1.3rem;
+  }
+
+  .brand-badge {
+    font-size: 0.625rem;
+    padding: 0.18rem 0.5rem;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .header-actions .btn-sm {
+    flex: 1 1 0;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  /* Nav trên trang Admin kéo ngang mượt */
+  .admin-nav {
+    order: 3;
+    width: 100%;
+    padding-bottom: 0.15rem;
+  }
+
+  /* Nội dung chính & tiêu đề */
+  .admin-main {
+    padding-block: 1.25rem 2.5rem;
+  }
+
+  .page-head {
+    margin-bottom: 1.25rem;
+  }
+
+  /* KPI trên mobile: 3 thẻ nằm đều 1 hàng, không bị rớt lẻ dòng */
+  .kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .kpi-card {
+    padding: 0.85rem 0.7rem;
+    border-radius: 1rem;
+  }
+
+  .kpi-label {
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+
+  .kpi-value {
+    font-size: 1.3rem;
+    margin-top: 0.25rem;
+  }
+
+  /* Bảng dữ liệu: giữ khoảng cách thoáng và dễ cuộn ngang */
+  .admin-table thead th,
+  .admin-table tbody td {
+    padding: 0.75rem 0.7rem;
+    font-size: 0.8125rem;
+  }
+
+  .admin-footer .container-x {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Màn hình điện thoại rất nhỏ (<= 380px): KPI xếp 1 cột để chữ không bị bó */
+@media (max-width: 380px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
 }

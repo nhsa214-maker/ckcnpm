@@ -35,11 +35,11 @@
   ];
 
   var DEFAULT_STAFF = [
-    { id: 'manh', name: 'Minh Anh', role: 'staff' },
-    { id: 'hnam', name: 'Hoàng Nam', role: 'staff' },
-    { id: 'klinh', name: 'Khánh Linh', role: 'staff' },
-    { id: 'tkiet', name: 'Tuấn Kiệt', role: 'staff' },
-    { id: 'ttruc', name: 'Thanh Trúc', role: 'staff' }
+    { id: 'manh', name: 'Minh Anh', role: 'staff', username: 'manh', passwordPlain: '123456' },
+    { id: 'hnam', name: 'Hoàng Nam', role: 'staff', username: 'hnam', passwordPlain: '123456' },
+    { id: 'klinh', name: 'Khánh Linh', role: 'staff', username: 'klinh', passwordPlain: '123456' },
+    { id: 'tkiet', name: 'Tuấn Kiệt', role: 'staff', username: 'tkiet', passwordPlain: '123456' },
+    { id: 'ttruc', name: 'Thanh Trúc', role: 'staff', username: 'ttruc', passwordPlain: '123456' }
   ];
 
   var serviceById = {};
@@ -118,7 +118,7 @@
   }
 
   /* ==========================================================================
-     3. XÁC THỰC TÀI KHOẢN CHỦ (SHA-256 + Đổi mật khẩu)
+     3. XÁC THỰC & PHÂN QUYỀN (Admin & Nhân viên)
      ========================================================================== */
   function hashText(text) {
     if (window.crypto && window.crypto.subtle && window.TextEncoder) {
@@ -129,7 +129,6 @@
         }).join('');
       });
     }
-    // Fallback đơn giản nếu mở bằng file:// không có Web Crypto
     var h = 0;
     for (var i = 0; i < text.length; i++) {
       h = ((h << 5) - h) + text.charCodeAt(i);
@@ -154,31 +153,90 @@
     });
   }
 
+  function ensureStaffAccounts() {
+    var existing = store.get(KEYS.USERS);
+    if (Array.isArray(existing) && existing.length && existing.every(function (u) { return u && u.passwordHash; })) {
+      return Promise.resolve(existing);
+    }
+    return Promise.all(DEFAULT_STAFF.map(function (s) {
+      return hashText(s.passwordPlain).then(function (hash) {
+        return {
+          id: s.id,
+          name: s.name,
+          role: 'staff',
+          username: s.username,
+          passwordHash: hash
+        };
+      });
+    })).then(function (list) {
+      store.set(KEYS.USERS, list);
+      return list;
+    });
+  }
+
+  function getSession() {
+    var raw = sessionStorage.getItem(KEYS.SESSION) || localStorage.getItem(KEYS.SESSION);
+    if (!raw) return null;
+    if (raw === 'ok') {
+      return { role: 'admin', id: 'admin', username: 'admin', name: 'Quản lý' };
+    }
+    try {
+      var obj = JSON.parse(raw);
+      return (obj && obj.role) ? obj : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setSession(obj) {
+    var str = JSON.stringify(obj);
+    sessionStorage.setItem(KEYS.SESSION, str);
+    localStorage.setItem(KEYS.SESSION, str);
+  }
+
   function isLoggedIn() {
-    var sess = sessionStorage.getItem(KEYS.SESSION) || localStorage.getItem(KEYS.SESSION);
-    return sess === 'ok';
+    return Boolean(getSession());
   }
 
   function requireAuth() {
     var page = document.body.getAttribute('data-page');
     if (page === 'login') return true;
-    if (!isLoggedIn()) {
+    var sess = getSession();
+    if (!sess) {
       window.location.replace('login.html');
+      return false;
+    }
+    if (sess.role === 'staff' && page !== 'staff') {
+      window.location.replace('staff.html');
       return false;
     }
     return true;
   }
 
   function login(username, password) {
-    return ensureAdminAccount().then(function (acc) {
-      return hashText(password).then(function (hash) {
-        if (username.trim().toLowerCase() === acc.username.toLowerCase() && hash === acc.passwordHash) {
-          sessionStorage.setItem(KEYS.SESSION, 'ok');
-          localStorage.setItem(KEYS.SESSION, 'ok');
-          return true;
-        }
-        return false;
-      });
+    var u = username.trim().toLowerCase();
+    return Promise.all([ensureAdminAccount(), ensureStaffAccounts(), hashText(password)]).then(function (results) {
+      var adminAcc = results[0];
+      var staffList = results[1];
+      var hash = results[2];
+
+      if (u === adminAcc.username.toLowerCase() && hash === adminAcc.passwordHash) {
+        var adminSess = { role: 'admin', id: 'admin', username: adminAcc.username, name: 'Quản lý' };
+        setSession(adminSess);
+        return { ok: true, role: 'admin', session: adminSess };
+      }
+
+      var found = staffList.filter(function (s) {
+        return s.username && s.username.toLowerCase() === u && s.passwordHash === hash;
+      })[0];
+
+      if (found) {
+        var staffSess = { role: 'staff', id: found.id, username: found.username, name: found.name };
+        setSession(staffSess);
+        return { ok: true, role: 'staff', session: staffSess };
+      }
+
+      return { ok: false };
     });
   }
 
@@ -189,26 +247,95 @@
   }
 
   function changePassword(oldPass, newPass) {
-    return ensureAdminAccount().then(function (acc) {
+    var sess = getSession();
+    if (!sess) return Promise.resolve({ ok: false, message: 'Chưa đăng nhập.' });
+    if (newPass.length < 6) {
+      return Promise.resolve({ ok: false, message: 'Mật khẩu mới phải có ít nhất 6 ký tự.' });
+    }
+
+    if (sess.role === 'admin') {
+      return ensureAdminAccount().then(function (acc) {
+        return hashText(oldPass).then(function (oldHash) {
+          if (oldHash !== acc.passwordHash) {
+            return { ok: false, message: 'Mật khẩu hiện tại không đúng.' };
+          }
+          return hashText(newPass).then(function (newHash) {
+            acc.passwordHash = newHash;
+            acc.updatedAt = new Date().toISOString();
+            store.set(KEYS.ADMIN, acc);
+            return { ok: true, message: 'Đã đổi mật khẩu quản lý thành công!' };
+          });
+        });
+      });
+    }
+
+    return ensureStaffAccounts().then(function (list) {
+      var target = list.filter(function (s) { return s.id === sess.id; })[0];
+      if (!target) return { ok: false, message: 'Không tìm thấy tài khoản.' };
       return hashText(oldPass).then(function (oldHash) {
-        if (oldHash !== acc.passwordHash) {
+        if (oldHash !== target.passwordHash) {
           return { ok: false, message: 'Mật khẩu hiện tại không đúng.' };
         }
-        if (newPass.length < 6) {
-          return { ok: false, message: 'Mật khẩu mới phải có ít nhất 6 ký tự.' };
-        }
         return hashText(newPass).then(function (newHash) {
-          acc.passwordHash = newHash;
-          acc.updatedAt = new Date().toISOString();
-          store.set(KEYS.ADMIN, acc);
+          target.passwordHash = newHash;
+          store.set(KEYS.USERS, list);
           return { ok: true, message: 'Đã đổi mật khẩu thành công!' };
         });
       });
     });
   }
 
+  // Hỗ trợ Quên mật khẩu & OTP mô phỏng
+  function findAccountByUsername(username) {
+    var u = String(username || '').trim().toLowerCase();
+    return Promise.all([ensureAdminAccount(), ensureStaffAccounts()]).then(function (results) {
+      var adminAcc = results[0];
+      var staffList = results[1];
+      if (u === adminAcc.username.toLowerCase()) {
+        return { role: 'admin', username: adminAcc.username, name: 'Quản lý' };
+      }
+      var found = staffList.filter(function (s) {
+        return s.username && s.username.toLowerCase() === u;
+      })[0];
+      if (found) {
+        return { role: 'staff', id: found.id, username: found.username, name: found.name };
+      }
+      return null;
+    });
+  }
+
+  function resetPasswordByUsername(username, newPass) {
+    var u = String(username || '').trim().toLowerCase();
+    if (!newPass || newPass.length < 6) {
+      return Promise.resolve({ ok: false, message: 'Mật khẩu mới phải có ít nhất 6 ký tự.' });
+    }
+    return Promise.all([ensureAdminAccount(), ensureStaffAccounts(), hashText(newPass)]).then(function (results) {
+      var adminAcc = results[0];
+      var staffList = results[1];
+      var newHash = results[2];
+
+      if (u === adminAcc.username.toLowerCase()) {
+        adminAcc.passwordHash = newHash;
+        adminAcc.updatedAt = new Date().toISOString();
+        store.set(KEYS.ADMIN, adminAcc);
+        return { ok: true, message: 'Đã đặt lại mật khẩu cho tài khoản ' + adminAcc.username + '!' };
+      }
+
+      var target = staffList.filter(function (s) {
+        return s.username && s.username.toLowerCase() === u;
+      })[0];
+
+      if (!target) {
+        return { ok: false, message: 'Không tìm thấy tài khoản.' };
+      }
+      target.passwordHash = newHash;
+      store.set(KEYS.USERS, staffList);
+      return { ok: true, message: 'Đã đặt lại mật khẩu cho tài khoản ' + target.username + '!' };
+    });
+  }
+
   /* ==========================================================================
-     4. QUẢN LÝ NHÂN VIÊN & ĐẶT LỊCH (Đọc/Ghi trực tiếp flora-bookings)
+     4. QUẢN LÝ NHÂN VIÊN & ĐẶT LỊCH
      ========================================================================== */
   function getStaff() {
     var raw = store.get(KEYS.USERS);
@@ -217,6 +344,11 @@
       if (list.length) return list;
     }
     return DEFAULT_STAFF;
+  }
+
+  function getStaffName(id) {
+    var s = getStaff().filter(function (x) { return x.id === id; })[0];
+    return s ? s.name : id;
   }
 
   function getBookings() {
@@ -255,7 +387,6 @@
 
   /* ==========================================================================
      5. CHẤM CÔNG 1 CHẠM (flora-attendance)
-     Cấu trúc: { "2026-12-20": { "manh": { checkIn: "08:55", checkOut: "18:00" } } }
      ========================================================================== */
   function getAttendanceAll() {
     var raw = store.get(KEYS.ATTENDANCE);
@@ -338,11 +469,16 @@
     diffHours: diffHours,
     showToast: showToast,
     ensureAdminAccount: ensureAdminAccount,
+    ensureStaffAccounts: ensureStaffAccounts,
+    getSession: getSession,
     isLoggedIn: isLoggedIn,
     requireAuth: requireAuth,
     login: login,
     logout: logout,
+    findAccountByUsername: findAccountByUsername,
+    resetPasswordByUsername: resetPasswordByUsername,
     getStaff: getStaff,
+    getStaffName: getStaffName,
     getBookings: getBookings,
     saveBookings: saveBookings,
     serviceNames: serviceNames,
@@ -355,6 +491,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     ensureAdminAccount();
+    ensureStaffAccounts();
     if (!requireAuth()) return;
     bindHeaderActions();
   });
